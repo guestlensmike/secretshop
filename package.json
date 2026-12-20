@@ -1,0 +1,11 @@
+json
+{
+  "name": "secretshop",
+  "version": "1.0.0",
+  "description": "SecretShop - Restaurant Selection App",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'No build required'"
+  },
+  "private": true
+}
