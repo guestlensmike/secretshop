@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecretShop - Home</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .welcome-message {
+            margin-bottom: 25px;
+            color: #333;
+            font-size: 18px;
+        }
+
+        .home-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .home-btn {
+            padding: 16px;
+            font-size: 18px;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+        }
+
+        .home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .clear-btn {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SecretShop Dashboard</h1>
+        <p class="welcome-message">Welcome back!</p>
+
+        <div class="home-buttons">
+            <button class="home-btn" id="signupBtn">Sign-up for Shops</button>
+            <button class="home-btn" id="upcomingBtn">Upcoming Shops</button>
+            <button class="home-btn" id="completedBtn">Completed Shops</button>
+            <button class="home-btn clear-btn" id="clearBtn">Clear All Data</button>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        const currentUser = localStorage.getItem('current_user');
+        if (!currentUser) {
+            window.location.href = 'index.html';
+        }
+
+        const signupBtn = document.getElementById('signupBtn');
+        const upcomingBtn = document.getElementById('upcomingBtn');
+        const completedBtn = document.getElementById('completedBtn');
+        const clearBtn = document.getElementById('clearBtn');
+
+        // Navigation handlers
+        signupBtn.addEventListener('click', () => {
+            window.location.href = 'signup.html';
+        });
+
+        upcomingBtn.addEventListener('click', () => {
+            window.location.href = 'upcoming.html';
+        });
+
+        completedBtn.addEventListener('click', () => {
+            alert('Completed shops functionality would be implemented here.');
+        });
+
+        // Clear all data handler
+        clearBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to clear ALL data? This will reset the shop list for all users.'))
+{
+                // Clear all selections for all users
+                const keysToClear = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key.startsWith('secretShop_selections_')) {
+                        keysToClear.push(key);
+                    }
+                }
+
+                // Remove all selection keys
+                keysToClear.forEach(key => {
+                    localStorage.removeItem(key);
+                });
+
+                alert('All data has been cleared. The shop list is now reset for all users.');
+            }
+        });
+    </script>
+</body>
+</html>

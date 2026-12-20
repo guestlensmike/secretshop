@@ -1,0 +1,195 @@
+# SecretShop Website Context Documentation
+
+## Overview
+SecretShop is a client-side web application for managing restaurant shop selections with user authentication and
+scheduling functionality. The system operates entirely using browser localStorage for data persistence without
+requiring any backend services.
+
+## System Architecture
+
+### Four-Page Application Structure:
+1. **Index.html** - Login/Authentication Page
+2. **Home.html** - Dashboard/Main Navigation
+3. **Signup.html** - Shop Selection and Scheduling
+4. **Upcoming.html** - View Scheduled Shops
+
+## Data Storage System
+
+### User Authentication:
+- Current user tracked via `localStorage.getItem('current_user')`
+- User accounts stored in `localStorage` with key pattern: `secretShop_user_${email}`
+- Account data includes email, password, and account information
+
+### User Selections:
+- Each user's selections stored in `localStorage` with key pattern: `secretShop_selections_${currentUser}`
+- Data format: Array of objects containing:
+  ```json
+  {
+    "shop": "Restaurant Name",
+    "date": "2024-01-15" or "TBD",
+    "timestamp": "2024-01-10T10:30:00.000Z",
+    "user": "user@example.com"
+  }
+  ```
+
+## Page-by-Page Functionality
+
+### Index.html (Login Page)
+**Purpose**: User authentication and account management
+**Features**:
+- Email/password login form
+- Account creation for new users
+- Password validation and storage
+- Session management via `current_user` key
+- Redirects to home.html after successful login
+
+### Home.html (Dashboard)
+**Purpose**: Main navigation hub for authenticated users
+**Features**:
+- Navigation buttons to all other pages
+- "Clear All Data" administrative function
+- Authentication check that redirects unauthenticated users
+- User-friendly dashboard interface
+
+### Signup.html (Shop Selection)
+**Purpose**: Allow users to select restaurants and schedule dates
+**Features**:
+- Dynamic shop list generation from predefined array
+- Visual selection interface with date pickers
+- "TBD" option for uncertain dates
+- Duplicate prevention (already selected shops hidden)
+- Data persistence using localStorage
+- Confirmation modals for selections
+
+### Upcoming.html (Schedule View)
+**Purpose**: Display user's scheduled shop visits
+**Features**:
+- Shows all shops selected by current user
+- Date sorting (TBD items last, then chronological)
+- Formatted date display
+- User identification from email addresses
+- Empty state handling when no selections exist
+
+## Key Technical Implementation Details
+
+### Authentication Flow:
+1. User attempts login on index.html
+2. System checks `secretShop_user_${email}` in localStorage
+3. If user exists, validates password; if new, creates account
+4. Sets `current_user` to email address for session tracking
+5. Redirects to home.html
+
+### Data Persistence:
+- All data stored in browser's localStorage
+- No server-side database required
+- Data survives browser restarts
+- User-specific data isolation
+
+### UI/UX Features:
+- Responsive design using CSS flexbox
+- Gradient backgrounds and modern styling
+- Visual feedback for user interactions
+- Hover effects and transitions
+- Mobile-friendly interface
+- Clear error messaging
+
+## Data Management Functions
+
+### saveSelection(shopName, dateOrTBD)
+- Adds new selection to user's localStorage array
+- Creates proper object structure with timestamp
+- Maintains data integrity
+
+### loadUpcomingShops()
+- Retrieves all selections for current user
+- Sorts by date (TBD last)
+- Formats dates for display
+- Handles empty state
+
+### initializeShopList()
+- Generates dynamic shop list from predefined array
+- Filters out shops already selected by current user
+- Creates interactive elements with proper event handlers
+
+## Security Considerations
+
+### Current Limitations:
+- Passwords stored in plain text (not secure for production)
+- No encryption of data
+- Data only exists in browser localStorage
+- No backup or recovery mechanisms
+
+### Potential Improvements:
+- Password hashing for production use
+- Data export/import functionality
+- Cross-device synchronization capabilities
+- Server-side backup options
+
+## User Experience Flow
+
+1. **Login**: User accesses index.html, authenticates with email/password
+2. **Dashboard**: Access home.html with navigation to all features
+3. **Selection**: Navigate to signup.html to choose restaurants and dates
+4. **Review**: Check upcoming.html to view scheduled shops
+5. **Management**: Clear data if needed through admin function
+
+## Code Patterns Used
+
+### Event Handling:
+- `addEventListener('click', handler)` for all interactive elements
+- `window.addEventListener('load', initializeFunction)` for page initialization
+- Keyboard support (Enter key for login)
+
+### Data Manipulation:
+- JSON parsing and stringifying for localStorage operations
+- Array methods like `forEach()`, `sort()`, `filter()`
+- DOM manipulation with `createElement()`, `innerHTML`, `getElementById()`
+
+### User Interface:
+- CSS Grid/Flexbox for responsive layouts
+- Gradient backgrounds and modern color schemes
+- Visual feedback through hover states and transitions
+- Modal dialogs for confirmations
+
+## System Limitations
+
+### Client-Side Only:
+- No server-side processing
+- Data only persists in browser localStorage
+- Cannot share data across devices
+- No real-time updates or collaboration features
+
+### Scalability:
+- Not designed for large numbers of users
+- Limited by browser storage capacity
+- No database or API integration
+
+### Production Concerns:
+- Password security issues
+- No data backup capabilities
+- No user management features (password reset, account deletion)
+
+## Future Enhancement Ideas
+
+1. **Backend Integration**: Add server-side storage with authentication
+2. **Data Export**: Allow users to export their selections
+3. **Password Reset**: Implement password recovery functionality
+4. **User Profiles**: Add profile customization options
+5. **Notifications**: Add reminder system for upcoming shops
+6. **Search/Filter**: Allow filtering of shops by category or date
+7. **Multi-Device Sync**: Enable data synchronization across devices
+
+## Technical Specifications
+
+### Browser Requirements:
+- Modern browser with localStorage support
+- JavaScript ES6+ features enabled
+- CSS3 flexbox and gradient support
+
+### Storage Usage:
+- Minimal storage requirements
+- Data organized in simple key-value pairs
+- No external dependencies or libraries
+
+This context document provides comprehensive information about the SecretShop website architecture, data flow, and
+functionality for any LLM to understand and work with this application.
